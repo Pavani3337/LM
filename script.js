@@ -14,9 +14,26 @@ function initStorage() {
     }
 }
 
+
 window.onload = function () {
+
     initStorage();
+
+    const isLoggedIn =
+        sessionStorage.getItem("isLoggedIn");
+
+    if (isLoggedIn === "true") {
+
+        document
+            .getElementById("loginPage")
+            .classList.add("hidden");
+
+        document
+            .getElementById("dashboardPage")
+            .classList.remove("hidden");
+    }
 };
+
 
 
 function login() {
@@ -31,6 +48,13 @@ function login() {
         id === ADMIN_ID &&
         password === ADMIN_PASSWORD
     ) {
+
+
+	sessionStorage.setItem(
+        "isLoggedIn",
+        "true"
+    );
+
 
         document
             .getElementById("loginPage")
@@ -51,9 +75,14 @@ function login() {
 
 function logout() {
 
+    sessionStorage.removeItem(
+        "isLoggedIn"
+    );
+
     location.reload();
 
 }
+
 
 function hideSections() {
 
