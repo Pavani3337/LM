@@ -45,12 +45,11 @@ function login() {
         document.getElementById("adminPassword").value;
 
     if (
-        id === ADMIN_ID &&
-        password === ADMIN_PASSWORD
-    ) {
+    id === ADMIN_ID &&
+    password === ADMIN_PASSWORD
+) {
 
-
-	sessionStorage.setItem(
+    sessionStorage.setItem(
         "isLoggedIn",
         "true"
     );
@@ -118,13 +117,16 @@ function registerStudent() {
     const roll =
         document.getElementById("studentRoll").value;
 
+    const phone =
+        document.getElementById("studentPhone").value;
+
     const branch =
         document.getElementById("studentBranch").value;
 
     const file =
         document.getElementById("studentPhoto").files[0];
 
-    if (!name || !roll || !file) {
+    if (!name || !roll || !phone || !file) {
 
         alert("Fill all fields");
         return;
@@ -148,6 +150,8 @@ function registerStudent() {
 
             roll: roll,
 
+	    phone: phone,
+
             branch: branch,
 
             photo: e.target.result,
@@ -165,6 +169,7 @@ function registerStudent() {
 
         document.getElementById("studentName").value = "";
         document.getElementById("studentRoll").value = "";
+	document.getElementById("studentPhone").value = "";
         document.getElementById("studentPhoto").value = "";
 
     };
@@ -291,6 +296,10 @@ function renderStudents(students) {
                 ${student.roll}
             </td>
 
+	    <td onclick="showProfile(${student.id})">
+    	        ${student.phone || "-"}
+            </td>
+
             <td>
                 <button onclick="deleteStudent(${student.id})">
                     Delete
@@ -369,6 +378,12 @@ function showProfile(studentId) {
         .innerText =
         "Roll Number : " +
         currentStudent.roll;
+
+    document
+        .getElementById("profilePhone")
+        .innerText =
+        "Phone Number : " +
+        (currentStudent.phone || "-");
 
     document
         .getElementById("profileBranch")
